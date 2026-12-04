@@ -16,6 +16,13 @@ class ModerationNotifierJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
+    public int $tries = 3;
+
+    /**
+     * @var array<int, int>
+     */
+    public array $backoff = [60, 300, 900];
+
     /**
      * Create a new job instance.
      */

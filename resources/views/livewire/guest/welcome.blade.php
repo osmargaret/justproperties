@@ -421,7 +421,7 @@
                                         class="flex-1 py-2 sm:py-2.5 border-2 border-gray-200 hover:border-emerald-600 text-gray-700 hover:text-emerald-600 font-medium rounded-xl transition-all duration-300 flex items-center justify-center space-x-1.5 sm:space-x-2 cursor-pointer whitespace-nowrap"><i
                                             class="ri-phone-line text-sm"></i><span
                                             class="text-xs sm:text-sm">Call</span></a><a
-                                        href="mailto:louis670421@gmail.com"
+                                        href="mailto:admin@propatis.com"
                                         class="flex-1 py-2 sm:py-2.5 border-2 border-gray-200 hover:border-emerald-600 text-gray-700 hover:text-emerald-600 font-medium rounded-xl transition-all duration-300 flex items-center justify-center space-x-1.5 sm:space-x-2 cursor-pointer whitespace-nowrap"><i
                                             class="ri-mail-line text-sm"></i><span
                                             class="text-xs sm:text-sm">Email</span></a>
@@ -522,7 +522,7 @@
                                         class="flex-1 py-2 sm:py-2.5 border-2 border-gray-200 hover:border-emerald-600 text-gray-700 hover:text-emerald-600 font-medium rounded-xl transition-all duration-300 flex items-center justify-center space-x-1.5 sm:space-x-2 cursor-pointer whitespace-nowrap"><i
                                             class="ri-phone-line text-sm"></i><span
                                             class="text-xs sm:text-sm">Call</span></a><a
-                                        href="mailto:louis670421@gmail.com"
+                                        href="mailto:admin@propatis.com"
                                         class="flex-1 py-2 sm:py-2.5 border-2 border-gray-200 hover:border-emerald-600 text-gray-700 hover:text-emerald-600 font-medium rounded-xl transition-all duration-300 flex items-center justify-center space-x-1.5 sm:space-x-2 cursor-pointer whitespace-nowrap"><i
                                             class="ri-mail-line text-sm"></i><span
                                             class="text-xs sm:text-sm">Email</span></a>
@@ -629,7 +629,7 @@
                                         class="flex-1 py-2 sm:py-2.5 border-2 border-gray-200 hover:border-emerald-600 text-gray-700 hover:text-emerald-600 font-medium rounded-xl transition-all duration-300 flex items-center justify-center space-x-1.5 sm:space-x-2 cursor-pointer whitespace-nowrap"><i
                                             class="ri-phone-line text-sm"></i><span
                                             class="text-xs sm:text-sm">Call</span></a><a
-                                        href="mailto:louis670421@gmail.com"
+                                        href="mailto:admin@propatis.com"
                                         class="flex-1 py-2 sm:py-2.5 border-2 border-gray-200 hover:border-emerald-600 text-gray-700 hover:text-emerald-600 font-medium rounded-xl transition-all duration-300 flex items-center justify-center space-x-1.5 sm:space-x-2 cursor-pointer whitespace-nowrap"><i
                                             class="ri-mail-line text-sm"></i><span
                                             class="text-xs sm:text-sm">Email</span></a>
@@ -730,7 +730,7 @@
                                         class="flex-1 py-2 sm:py-2.5 border-2 border-gray-200 hover:border-emerald-600 text-gray-700 hover:text-emerald-600 font-medium rounded-xl transition-all duration-300 flex items-center justify-center space-x-1.5 sm:space-x-2 cursor-pointer whitespace-nowrap"><i
                                             class="ri-phone-line text-sm"></i><span
                                             class="text-xs sm:text-sm">Call</span></a><a
-                                        href="mailto:louis670421@gmail.com"
+                                        href="mailto:admin@propatis.com"
                                         class="flex-1 py-2 sm:py-2.5 border-2 border-gray-200 hover:border-emerald-600 text-gray-700 hover:text-emerald-600 font-medium rounded-xl transition-all duration-300 flex items-center justify-center space-x-1.5 sm:space-x-2 cursor-pointer whitespace-nowrap"><i
                                             class="ri-mail-line text-sm"></i><span
                                             class="text-xs sm:text-sm">Email</span></a>
@@ -831,7 +831,7 @@
                                         class="flex-1 py-2 sm:py-2.5 border-2 border-gray-200 hover:border-emerald-600 text-gray-700 hover:text-emerald-600 font-medium rounded-xl transition-all duration-300 flex items-center justify-center space-x-1.5 sm:space-x-2 cursor-pointer whitespace-nowrap"><i
                                             class="ri-phone-line text-sm"></i><span
                                             class="text-xs sm:text-sm">Call</span></a><a
-                                        href="mailto:louis670421@gmail.com"
+                                        href="mailto:admin@propatis.com"
                                         class="flex-1 py-2 sm:py-2.5 border-2 border-gray-200 hover:border-emerald-600 text-gray-700 hover:text-emerald-600 font-medium rounded-xl transition-all duration-300 flex items-center justify-center space-x-1.5 sm:space-x-2 cursor-pointer whitespace-nowrap"><i
                                             class="ri-mail-line text-sm"></i><span
                                             class="text-xs sm:text-sm">Email</span></a>
@@ -938,7 +938,7 @@
                                         class="flex-1 py-2 sm:py-2.5 border-2 border-gray-200 hover:border-emerald-600 text-gray-700 hover:text-emerald-600 font-medium rounded-xl transition-all duration-300 flex items-center justify-center space-x-1.5 sm:space-x-2 cursor-pointer whitespace-nowrap"><i
                                             class="ri-phone-line text-sm"></i><span
                                             class="text-xs sm:text-sm">Call</span></a><a
-                                        href="mailto:louis670421@gmail.com"
+                                        href="mailto:admin@propatis.com"
                                         class="flex-1 py-2 sm:py-2.5 border-2 border-gray-200 hover:border-emerald-600 text-gray-700 hover:text-emerald-600 font-medium rounded-xl transition-all duration-300 flex items-center justify-center space-x-1.5 sm:space-x-2 cursor-pointer whitespace-nowrap"><i
                                             class="ri-mail-line text-sm"></i><span
                                             class="text-xs sm:text-sm">Email</span></a>
@@ -1348,8 +1348,8 @@
                                         <h4 class="text-base sm:text-lg font-bold text-gray-900 mb-0.5 sm:mb-1">
                                             Email
                                         </h4>
-                                        <a href="mailto:louis670421@gmail.com"
-                                            class="text-emerald-600 hover:text-emerald-700 font-medium cursor-pointer break-all text-sm sm:text-base">louis670421@gmail.com</a>
+                                        <a href="mailto:admin@propatis.com"
+                                            class="text-emerald-600 hover:text-emerald-700 font-medium cursor-pointer break-all text-sm sm:text-base">admin@propatis.com</a>
                                         <p class="text-xs sm:text-sm text-gray-500 mt-0.5 sm:mt-1">
                                             24/7 support
                                         </p>

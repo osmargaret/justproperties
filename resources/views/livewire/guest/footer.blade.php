@@ -83,9 +83,9 @@
                         <i class="ri-phone-line"></i>
                         08067042140
                     </a>
-                    <a href="mailto:louis670421@gmail.com" class="flex items-center gap-2 text-emerald-200 hover:text-white text-sm transition">
+                    <a href="mailto:admin@propatis.com" class="flex items-center gap-2 text-emerald-200 hover:text-white text-sm transition">
                         <i class="ri-mail-line"></i>
-                        louis670421@gmail.com
+                        admin@propatis.com
                     </a>
                     <a href="#" class="flex items-center gap-2 text-emerald-200 hover:text-white text-sm transition">
                         <i class="ri-whatsapp-line"></i>

@@ -19,7 +19,7 @@
       </section>
       <section class="mb-8">
         <h2 class="font-bold text-gray-900 mb-4 text-2xl">4. Contact Us</h2>
-        <p class="text-gray-500">If you have questions about this Privacy Policy, please contact us at louis670421@gmail.com</p>
+        <p class="text-gray-500">If you have questions about this Privacy Policy, please contact us at admin@propatis.com</p>
       </section>
     </div>
   </main>

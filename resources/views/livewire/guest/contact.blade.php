@@ -34,7 +34,7 @@
             <h3 class="font-bold text-gray-900 text-xl">Email</h3>
           </div>
           <p class="text-gray-500 mb-1">Send us an email</p>
-          <a href="mailto:louis670421@gmail.com" class="text-emerald-500 font-medium hover:text-emerald-600 transition">louis670421@gmail.com</a>
+          <a href="mailto:admin@propatis.com" class="text-emerald-500 font-medium hover:text-emerald-600 transition">admin@propatis.com</a>
           <p class="text-gray-400 mt-2 text-sm">24/7 support</p>
         </div>
 
@@ -70,15 +70,15 @@
         <p class="text-gray-500 mb-8">Fill out the form below and we'll get back to you as soon as possible.</p>
         
         @if (session('status'))
-            <div class="mb-6 rounded-lg bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm text-emerald-700">
-                {{ session('status') }}
-            </div>
+          <div class="mb-6 rounded-lg bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm text-emerald-700">
+              {{ session('status') }}
+          </div>
         @endif
 
         @if (session('error'))
-            <div class="mb-6 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
-                {{ session('error') }}
-            </div>
+          <div class="mb-6 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
+              {{ session('error') }}
+          </div>
         @endif
 
         <form wire:submit.prevent="send" class="space-y-6">

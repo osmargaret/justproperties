@@ -11,6 +11,13 @@ class ModerationNotification extends Notification implements ShouldQueue
 {
     use Queueable;
 
+    public int $tries = 3;
+
+    /**
+     * @var array<int, int>
+     */
+    public array $backoff = [60, 300, 900];
+
     public function __construct(
         private readonly string $moderationCount
     ) {}
