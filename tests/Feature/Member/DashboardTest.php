@@ -20,7 +20,6 @@ class DashboardTest extends TestCase
     private function createMember(): User
     {
         return User::factory()->create([
-            'active_role' => 'seller',
             'email_verified_at' => now(),
         ]);
     }

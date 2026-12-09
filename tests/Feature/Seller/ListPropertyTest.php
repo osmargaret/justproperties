@@ -169,12 +169,45 @@ class ListPropertyTest extends TestCase
 
         Livewire::actingAs($seller)
             ->test(ListProperty::class)
+            ->call('openBulkUploadModal')
+            ->assertSet('bulk_country_id', $seller->country_id)
             ->set('bulk_upload_file', $file)
             ->call('processBulkUpload')
             ->assertRedirect(route('seller.listed-properties'));
 
         $this->assertDatabaseCount('properties', 2);
         $this->assertSame(2, Property::query()->where('is_published', false)->count());
+        $this->assertSame(2, Property::query()->where('country_id', $seller->country_id)->count());
+    }
+
+    public function test_bulk_upload_defaults_country_from_user_profile_not_session_location(): void
+    {
+        [$seller, $category] = $this->seedBaseData();
+        $canada = Country::query()->create([
+            'name' => 'Canada',
+            'code' => 'CA',
+            'currency_code' => 'CAD',
+            'currency_symbol' => 'C$',
+        ]);
+        session()->put('current_location', ['country_id' => $canada->id]);
+
+        $csv = "title,description,category_slug,cost,state,city,address,neighborhood,show_address,contact_name,contact_phone,contact_email,contact_whatsapp\n";
+        $csv .= "Bulk NG Listing,Description one,{$category->slug},12000000,Lagos,Ikeja,10 Street,Alausa,true,Seller One,+2348000000000,seller@example.com,+2348000000000\n";
+        $file = UploadedFile::fake()->createWithContent('bulk-properties.csv', $csv);
+
+        Livewire::actingAs($seller)
+            ->test(ListProperty::class)
+            ->assertSet('country_id', $canada->id)
+            ->call('openBulkUploadModal')
+            ->assertSet('bulk_country_id', $seller->country_id)
+            ->set('bulk_upload_file', $file)
+            ->call('processBulkUpload')
+            ->assertRedirect(route('seller.listed-properties'));
+
+        $this->assertDatabaseHas('properties', [
+            'name' => 'Bulk NG Listing',
+            'country_id' => $seller->country_id,
+        ]);
     }
 
     public function test_bulk_template_download_route_is_accessible_for_seller(): void
@@ -196,7 +229,7 @@ class ListPropertyTest extends TestCase
             'cost' => 30000000,
             'category_id' => $category->id,
             'country_id' => $seller->country_id,
-            'status' => 'pending_payment',
+            'status' => Promotion::STATUS_PENDING,
             'user_id' => $seller->id,
         ]);
         $country = Country::query()->where('code', 'NG')->firstOrFail();
@@ -211,7 +244,7 @@ class ListPropertyTest extends TestCase
             'property_id' => $property->id,
             'promotion_plan_id' => $promotionPlan->id,
             'start_at' => now(),
-            'status' => 'pending_payment',
+            'status' => Promotion::STATUS_PENDING,
         ]);
         $payment = Payment::query()->create([
             'user_id' => $seller->id,
@@ -288,7 +321,6 @@ class ListPropertyTest extends TestCase
         ]);
         $seller = User::factory()->create([
             'country_id' => $country->id,
-            'active_role' => 'seller',
             'email_verified_at' => now(),
         ]);
 

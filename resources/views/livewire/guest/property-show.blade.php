@@ -332,19 +332,22 @@
                         </div>
                     </div>
 
+                    @php
+                        $ownerName = $property->contact_name ?: ($property->user?->name ?? 'Property owner');
+                    @endphp
                     <!-- Owner Profile Box -->
                     <div class="bg-gray-50 rounded-xl p-4 flex items-center gap-4 border border-gray-100">
-                        <div class="relative">
-                            <img src="{{ $property->user?->profile_photo_url ?? 'https://ui-avatars.com/api/?name='.urlencode($property->contact_name ?? $property->user?->name ?? 'User') }}" alt="Owner" class="w-14 h-14 rounded-full object-cover border-2 border-white shadow-sm">
-                            <div class="absolute bottom-0 right-0 w-4 h-4 bg-green-500 border-2 border-white rounded-full"></div>
+                        <div class="w-14 h-14 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 font-bold flex-shrink-0 border-2 border-white shadow-sm text-lg">
+                            {{ strtoupper(mb_substr($ownerName, 0, 1)) }}
                         </div>
                         <div class="flex-1 min-w-0">
                             <p class="font-bold text-gray-900 truncate flex items-center gap-1">
-                                {{ $property->contact_name ?? $property->user?->name ?? 'Property Owner' }} 
-                                <i class="ri-verified-badge-fill text-blue-500 text-sm"></i>
+                                {{ $ownerName }}
+                                @if($property->user?->verified_at)
+                                    <i class="ri-verified-badge-fill text-blue-500 text-sm flex-shrink-0"></i>
+                                @endif
                             </p>
-                            <p class="text-xs text-gray-500 mb-1">Listed Property Contact</p>
-                            <p class="text-xs text-emerald-600 font-medium">Verified Profile</p>
+                            <p class="text-xs text-gray-500">Property Owner</p>
                         </div>
                     </div>
                     

@@ -2,8 +2,9 @@
 
 namespace App\Livewire\Guest;
 
-use App\Models\Category;
 use App\Models\BlogSubscription;
+use App\Models\Category;
+use App\Support\Validation\ValidatesSubscriptionEmail;
 use Livewire\Component;
 
 class Footer extends Component
@@ -16,7 +17,7 @@ class Footer extends Component
     protected function rules(): array
     {
         return [
-            'email' => ['required', 'email:rfc,dns', 'max:255'],
+            'email' => ValidatesSubscriptionEmail::rules(255),
             'categoryId' => ['required', 'integer', 'exists:categories,id'],
         ];
     }

@@ -5,6 +5,7 @@ namespace App\Livewire\Admin;
 use App\Models\Moderation;
 use App\Models\Property;
 use App\Services\Notifications\NotifiesPropertyAlertSubscribers;
+use App\Services\Promotions\ManagesPromotionListingVisibility;
 use Livewire\Component;
 
 class AdminPropertyDetails extends Component
@@ -33,6 +34,7 @@ class AdminPropertyDetails extends Component
 
         $this->property->update(['is_published' => true]);
         $this->property->refresh();
+        app(ManagesPromotionListingVisibility::class)->resumeForPropertyIfLive($this->property);
         if ($pendingModerations->isNotEmpty()) {
             app(NotifiesPropertyAlertSubscribers::class)->notify($this->property);
         }
@@ -57,18 +59,9 @@ class AdminPropertyDetails extends Component
 
         $this->property->update(['is_published' => false]);
         $this->property->refresh();
+        app(ManagesPromotionListingVisibility::class)->pauseForDisapproved($this->property);
         $this->logModeration('rejected', 'disapprove');
         session()->flash('status', __('Property disapproved.'));
-    }
-
-    public function delete(): mixed
-    {
-        $propertyId = $this->property->id;
-        $this->logModeration('deleted', 'delete');
-        $this->property->delete();
-        session()->flash('status', __('Property #:id deleted.', ['id' => $propertyId]));
-
-        return redirect()->route('admin.properties');
     }
 
     private function logModeration(string $status, string $action): void

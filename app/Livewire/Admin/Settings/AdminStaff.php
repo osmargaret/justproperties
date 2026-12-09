@@ -29,7 +29,7 @@ class AdminStaff extends Component
         $this->name = '';
         $this->email = '';
         $this->password = '';
-        $this->role_id = Role::orderBy('name', 'asc')->value('id');
+        $this->role_id = Role::query()->where('slug', Role::SLUG_SUPPORT)->value('id');
         $this->resetErrorBag();
         $this->showModal = true;
     }
@@ -60,7 +60,7 @@ class AdminStaff extends Component
         $rules = [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255'],
-            'role_id' => ['required', 'integer', 'exists:roles,id'],
+            'role_id' => ['required', 'integer', Rule::exists('roles', 'id')->whereIn('slug', Role::PREDEFINED_SLUGS)],
         ];
 
         if ($this->editingUserId) {
@@ -79,7 +79,6 @@ class AdminStaff extends Component
             'name' => $this->name,
             'email' => $this->email,
             'role_id' => $role->id,
-            'active_role' => 'admin',
         ];
 
         if ($this->password !== '') {
@@ -92,7 +91,6 @@ class AdminStaff extends Component
                     'name' => $payload['name'],
                     'email' => $payload['email'],
                     'role_id' => $payload['role_id'],
-                    'active_role' => $payload['active_role'],
                 ]
             );
         } else {
@@ -115,7 +113,7 @@ class AdminStaff extends Component
 
             return;
         }
-        $user->update(['role_id' => null,'active_role' => 'buyer']);
+        $user->update(['role_id' => null]);
         session()->flash('status', __('Staff member removed from admin.'));
     }
 
@@ -127,7 +125,7 @@ class AdminStaff extends Component
             ->orderBy('name','asc')
             ->get();
 
-        $adminRoles = Role::orderBy('name', 'asc')->get();
+        $adminRoles = Role::query()->whereIn('slug', Role::PREDEFINED_SLUGS)->orderBy('name', 'asc')->get();
 
         return view('livewire.admin.settings.admin-staff', [
             'staff' => $staff,

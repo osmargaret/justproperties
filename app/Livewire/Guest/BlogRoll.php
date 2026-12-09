@@ -78,9 +78,7 @@ class BlogRoll extends Component
         $featuredPost = Post::query()
             ->with(['category', 'media'])
             ->where('status', 'published')
-            ->whereHas('promotions', function ($q) {
-                $q->where('status', 'active');
-            })
+            ->whereHas('promotions', fn ($q) => $q->activeForGuestBlog())
             ->latest()
             ->first();
 

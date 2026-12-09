@@ -2,7 +2,7 @@
 
 namespace Tests\Feature\Settings;
 
-use App\Livewire\Auth\SwitchActiveRole;
+use App\Livewire\Member\ProfilePhotoUpload;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
@@ -24,7 +24,7 @@ class ProfilePhotoUploadTest extends TestCase
 
         $file = UploadedFile::fake()->image('avatar.jpg');
 
-        Livewire::test(SwitchActiveRole::class)
+        Livewire::test(ProfilePhotoUpload::class)
             ->set('photo', $file);
 
         $user->refresh();
@@ -41,10 +41,9 @@ class ProfilePhotoUploadTest extends TestCase
 
         $this->actingAs($user);
 
-        // Not an image file (e.g. text file)
         $file = UploadedFile::fake()->create('document.pdf', 500);
 
-        Livewire::test(SwitchActiveRole::class)
+        Livewire::test(ProfilePhotoUpload::class)
             ->set('photo', $file)
             ->assertHasErrors(['photo']);
 

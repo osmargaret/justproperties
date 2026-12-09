@@ -2,17 +2,20 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Role;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
 class EnsureUserIsAdmin
 {
-    public function handle(Request $request, Closure $next): Response
+    public function handle(Request $request, Closure $next, string ...$roleSlugs): Response
     {
         $user = $request->user();
 
-        if (! $user || ! $user->is_admin) {
+        $allowed = $roleSlugs !== [] ? $roleSlugs : Role::PREDEFINED_SLUGS;
+
+        if (! $user || ! $user->hasAnyAdminRole($allowed)) {
             abort(403);
         }
 

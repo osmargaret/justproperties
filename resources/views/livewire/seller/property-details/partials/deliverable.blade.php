@@ -9,7 +9,7 @@
     <p class="text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">Deliverable</p>
     @if (! $deliverable)
         <p class="text-gray-500">No deliverable linked yet.</p>
-        @if ($promotion->status === 'pending_content')
+        @if ($promotion->status === \App\Models\Promotion::STATUS_PROCESSING)
             <p class="mt-2 text-xs text-amber-700">Our team will prepare content after payment. You will see the deliverable here once it is ready.</p>
         @endif
     @elseif ($deliverable instanceof \App\Models\FeaturedProperty)

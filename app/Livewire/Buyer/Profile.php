@@ -8,9 +8,9 @@ use App\Models\Media;
 use App\Models\Moderation;
 use App\Models\PropertyAlert;
 use App\Models\User;
+use App\Support\Validation\CategoryExistsRules;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rule;
 use Livewire\Component;
 use Livewire\Attributes\Url;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
@@ -193,9 +193,9 @@ class Profile extends Component
     {
         $this->validate([
             'propertyAlertCategoryIds' => ['array'],
-            'propertyAlertCategoryIds.*' => ['integer', Rule::exists('categories', 'id')->where('is_property', true)],
+            'propertyAlertCategoryIds.*' => CategoryExistsRules::idForPropertyType(true),
             'blogCategoryIds' => ['array'],
-            'blogCategoryIds.*' => ['integer', Rule::exists('categories', 'id')->where('is_property', false)],
+            'blogCategoryIds.*' => CategoryExistsRules::idForPropertyType(false),
         ]);
 
         $user = Auth::user();

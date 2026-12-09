@@ -60,7 +60,7 @@
             <section class="rounded-lg border border-gray-200 p-4">
                 <h3 class="text-xs font-semibold uppercase text-gray-500">Related property</h3>
                 @if ($post->property)
-                    <a href="{{ route('admin.properties.show', $post->property) }}" class="mt-2 inline-block font-medium text-emerald-600 hover:underline">{{ $post->property->name }}</a>
+                    <a href="{{ route('admin.properties.show', ['property' => $post->property->slug]) }}" class="mt-2 inline-block font-medium text-emerald-600 hover:underline">{{ $post->property->name }}</a>
                 @else
                     <p class="mt-2 text-gray-500">None</p>
                 @endif

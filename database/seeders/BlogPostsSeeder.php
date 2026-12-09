@@ -12,7 +12,7 @@ class BlogPostsSeeder extends Seeder
 {
     public function run(): void
     {
-        $admin = User::query()->where('active_role', 'admin')->first();
+        $admin = User::query()->whereHas('role')->first();
         if (!$admin) {
             $admin = User::query()->first();
         }

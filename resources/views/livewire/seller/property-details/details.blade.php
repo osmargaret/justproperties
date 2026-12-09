@@ -173,5 +173,13 @@
                 </button>
             @endif
         </div>
+
+        <div class="mt-10 pt-6 border-t border-red-100">
+            <h3 class="text-sm font-semibold text-red-800 mb-2">Danger zone</h3>
+            <p class="text-sm text-gray-600 mb-4">Permanently remove this listing from the marketplace. Active promotions can be transferred or removed on the next screen.</p>
+            <a href="{{ route('seller.properties.delete', $property) }}" class="inline-flex items-center rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-sm font-medium text-red-700 hover:bg-red-100" wire:navigate>
+                Delete listing…
+            </a>
+        </div>
     </form>
 </div>

@@ -2,8 +2,10 @@
 
 namespace App\Livewire\Guest;
 
+use App\Jobs\RecordFeaturedEngagementJob;
 use App\Models\Property;
 use App\Models\PropertyReport;
+use App\Services\Properties\RecordsPropertyView;
 use Livewire\Component;
 
 class PropertyShow extends Component
@@ -13,9 +15,21 @@ class PropertyShow extends Component
     public string $reportReason = '';
     public string $reportDescription = '';
 
-    public function mount(Property $property)
+    public function mount(Property $property, RecordsPropertyView $recordsPropertyView)
     {
-        $this->property = $property->load(['category', 'media', 'features', 'user']);
+        $property->load(['category', 'media', 'features', 'user', 'latestModeration']);
+
+        if (! $property->isVisibleToGuests()) {
+            abort(404);
+        }
+
+        $this->property = $property;
+        $recordsPropertyView->record($property);
+
+        $featuredId = (int) request()->query('fp', 0);
+        if ($featuredId > 0) {
+            RecordFeaturedEngagementJob::dispatch($featuredId, $property->id, 'click');
+        }
     }
 
     public function submitReport()

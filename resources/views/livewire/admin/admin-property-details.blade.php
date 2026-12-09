@@ -21,7 +21,6 @@
     <div class="mt-6 flex flex-wrap gap-3">
         <button wire:click="approve" type="button" class="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white">Approve</button>
         <button wire:click="disapprove" type="button" class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700">Disapprove</button>
-        <button wire:click="delete" wire:confirm="Delete this property?" type="button" class="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white">Delete</button>
     </div>
 
     <div class="mt-6 rounded-lg border border-gray-200">

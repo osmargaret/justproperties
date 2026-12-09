@@ -313,9 +313,15 @@ trait DisplaysCategoryProperties
 
         $query = Property::query()
             ->where('category_id', $category->id)
-            ->published()
-            ->approved()
-            ->with(['media', 'features', 'country', 'state', 'user']);
+            ->visibleToGuests()
+            ->with([
+                'media',
+                'features',
+                'country',
+                'state',
+                'user',
+                'promotions' => fn ($q) => $q->activeForGuestFeatured(),
+            ]);
 
         $applied = $this->appliedFilters;
 
@@ -332,10 +338,7 @@ trait DisplaysCategoryProperties
 
         if (! empty($applied['country_id'])) {
             $countryId = $applied['country_id'];
-            $query->where(function ($q) use ($countryId) {
-                $q->where('country_id', $countryId)
-                    ->orWhereNull('country_id');
-            });
+            $query->where('country_id', $countryId);
         }
 
         if (! empty($applied['state_id'])) {
@@ -434,6 +437,8 @@ trait DisplaysCategoryProperties
                 });
             });
         }
+
+        $query->orderByGuestFeaturedPromotionFirst();
 
         $sortBy = $applied['sortBy'] ?? 'newest';
         match ($sortBy) {

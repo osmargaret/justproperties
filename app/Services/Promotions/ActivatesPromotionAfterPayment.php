@@ -20,7 +20,7 @@ class ActivatesPromotionAfterPayment
         $hasDeliverable = $promotion->promotable_type && $promotion->promotable_id;
 
         if (! $hasDeliverable && $promotion->plan?->type !== 'featured') {
-            $promotion->status = 'pending_content';
+            $promotion->status = Promotion::STATUS_PROCESSING;
             $promotion->save();
 
             return;
@@ -38,7 +38,7 @@ class ActivatesPromotionAfterPayment
             }
         }
 
-        $promotion->status = 'active';
+        $promotion->status = Promotion::STATUS_ACTIVE;
         $promotion->start_at = $promotion->start_at ?? now();
         $promotion->save();
     }

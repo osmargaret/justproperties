@@ -40,6 +40,8 @@ class ListProperty extends Component
 
     public ?int $country_id = null;
 
+    public ?int $bulk_country_id = null;
+
     public ?int $state_id = null;
 
     public ?string $city = null;
@@ -145,7 +147,19 @@ class ListProperty extends Component
 
     public function openBulkUploadModal(): void
     {
+        $country = $this->resolveCountryForBulkUpload();
+        $this->bulk_country_id = $country?->id;
+        $this->ensureStatesExistForCountry($country);
         $this->showBulkUploadModal = true;
+    }
+
+    public function updatedBulkCountryId(mixed $value): void
+    {
+        $id = $value !== null && $value !== '' ? (int) $value : null;
+        $this->bulk_country_id = $id;
+        if ($id) {
+            $this->ensureStatesExistForCountry(Country::query()->find($id));
+        }
     }
 
     public function closeBulkUploadModal(): void
@@ -177,7 +191,8 @@ class ListProperty extends Component
     {
         $this->validate([
             'bulk_upload_file' => ['required', 'file', 'mimes:csv,xlsx,xls', 'max:10240'],
-        ], [], ['bulk_upload_file' => 'bulk upload file']);
+            'bulk_country_id' => ['required', 'integer', 'exists:countries,id'],
+        ], [], ['bulk_upload_file' => 'bulk upload file', 'bulk_country_id' => 'country']);
 
         /** @var User $user */
         $user = Auth::user();
@@ -209,8 +224,8 @@ class ListProperty extends Component
                     'cost' => (float) ($row['cost'] ?? 0),
                     'category_id' => $category->id,
                     'location' => null,
-                    'country_id' => $this->country_id,
-                    'state_id' => $this->lookupStateId($row['state_code'] ?? null, $row['state_name'] ?? null),
+                    'country_id' => $this->bulk_country_id,
+                    'state_id' => $this->lookupStateId($row['state_code'] ?? null, $row['state_name'] ?? null, $this->bulk_country_id),
                     'city' => $row['city'] ?? null,
                     'neighborhood' => (string) ($row['neighborhood'] ?? ''),
                     'address' => (string) ($row['address'] ?? ''),
@@ -387,16 +402,17 @@ class ListProperty extends Component
         }
     }
 
-    private function lookupStateId(?string $code, ?string $name): ?int
+    private function lookupStateId(?string $code, ?string $name, ?int $countryId = null): ?int
     {
-        if (! $this->country_id) {
+        $countryId ??= $this->country_id;
+        if (! $countryId) {
             return null;
         }
 
         // 1) try exact code match
         if ($code) {
             $id = State::query()
-                ->where('country_id', $this->country_id)
+                ->where('country_id', $countryId)
                 ->whereRaw('LOWER(code) = ?', [Str::lower($code)])
                 ->value('id');
             if ($id) {
@@ -407,17 +423,18 @@ class ListProperty extends Component
         // 2) try exact name match
         if ($name) {
             $id = State::query()
-                ->where('country_id', $this->country_id)
+                ->where('country_id', $countryId)
                 ->whereRaw('LOWER(name) = ?', [Str::lower($name)])
                 ->value('id');
             if ($id) {
                 return (int) $id;
             }
 
-            // 2b) fuzzy LIKE match
+            // 2b) fuzzy LIKE match (wildcard chars escaped)
+            $escaped = addcslashes($name, '%_\\');
             $state = State::query()
-                ->where('country_id', $this->country_id)
-                ->where('name', 'LIKE', "%{$name}%")
+                ->where('country_id', $countryId)
+                ->where('name', 'LIKE', '%'.$escaped.'%')
                 ->first();
             if ($state) {
                 return (int) $state->id;
@@ -434,6 +451,27 @@ class ListProperty extends Component
         }
     }
 
+    private function resolveCountryForBulkUpload(): ?Country
+    {
+        /** @var User|null $user */
+        $user = Auth::user();
+        if ($user?->country_id) {
+            return Country::query()->find($user->country_id);
+        }
+
+        return Country::query()->where('is_default', true)->first()
+            ?? Country::query()->where('code', 'NG')->first()
+            ?? Country::query()->orderBy('name')->first();
+    }
+
+    #[Computed]
+    public function bulkCountry(): ?Country
+    {
+        return $this->bulk_country_id
+            ? Country::query()->find($this->bulk_country_id)
+            : null;
+    }
+
     private function persistPropertyWorkflow(string $mode): Property
     {
         if ($mode === 'submit') {
@@ -447,7 +485,7 @@ class ListProperty extends Component
             $this->validate([
                 'title' => ['nullable', 'string', 'max:255'],
                 'listing_category_id' => ['nullable', 'exists:categories,id'],
-                'country_id' => ['nullable', 'integer', 'exists:countries,id'],
+                'country_id' => ['required', 'integer', 'exists:countries,id'],
                 'state_id' => [
                     'nullable',
                     'integer',
@@ -505,6 +543,7 @@ class ListProperty extends Component
         return view('livewire.seller.list-property', [
             'categories' => Category::query()->where('is_property', 1)->with('fields')->orderBy('name', 'asc')->get(),
             'countries' => Country::query()->orderBy('name')->get(),
+            'bulkCountry' => $this->bulkCountry,
             'states' => $states,
             'cities' => $cities,
         ]);

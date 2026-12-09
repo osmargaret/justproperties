@@ -20,7 +20,6 @@ class ListedPropertiesTest extends TestCase
     private function createSeller(): User
     {
         return User::factory()->create([
-            'active_role' => 'seller',
             'email_verified_at' => now(),
         ]);
     }

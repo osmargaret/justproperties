@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Country;
+use App\Models\FeaturedProperty;
 use App\Models\Payment;
 use App\Models\Promotion;
 use App\Models\PromotionPlan;
@@ -33,9 +34,29 @@ class PromotionsAndPaymentsSeeder extends Seeder
             ],
             [
                 'start_at' => now()->subDay(),
-                'status' => 'active',
+                'status' => Promotion::STATUS_ACTIVE,
+                'target_type' => 'views',
+                'target_count' => 1000,
+                'usage' => ['views' => 0],
             ]
         );
+
+        $featured = FeaturedProperty::query()->updateOrCreate(
+            ['property_id' => $property->id],
+            [
+                'target_type' => 'views',
+                'target_count' => 1000,
+                'start_at' => now()->subDay(),
+                'status' => 'active',
+                'views_count' => 0,
+                'click_count' => 0,
+            ]
+        );
+
+        $promotion->update([
+            'promotable_type' => FeaturedProperty::class,
+            'promotable_id' => $featured->id,
+        ]);
 
         Payment::query()->updateOrCreate(
             ['reference' => 'SEED-PAY-PROMO-001'],

@@ -6,7 +6,6 @@ use App\Livewire\Admin\AdminPropertyDetails;
 use App\Models\Category;
 use App\Models\Property;
 use App\Models\PropertyAlert;
-use App\Models\Role;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
@@ -21,11 +20,7 @@ class PropertyAlertNotificationTest extends TestCase
     {
         Mail::fake();
 
-        $role = Role::query()->create(['name' => 'Admin', 'slug' => 'admin']);
-        $admin = User::factory()->create([
-            'role_id' => $role->id,
-            'active_role' => 'admin',
-        ]);
+        $admin = User::factory()->adminStaff()->create();
         $subscriber = User::factory()->create();
         $category = Category::query()->create([
             'name' => 'Homes',

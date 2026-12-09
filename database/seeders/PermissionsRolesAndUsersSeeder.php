@@ -12,26 +12,15 @@ class PermissionsRolesAndUsersSeeder extends Seeder
 {
     public function run(): void
     {
+        $this->call(RolesSeeder::class);
 
         $now = now();
         $password = Hash::make('password');
         $nigeriaId = Country::query()->where('code', 'NG')->value('id');
 
-        User::unguarded(function () use ($password, $now, $nigeriaId) {
-            $adminRole = Role::query()->updateOrCreate(
-                ['slug' => 'super-admin'],
-                [
-                    'name' => 'Super Admin',
-                    'slug' => 'super-admin',
-                    'users_permission' => ['browse', 'read', 'edit', 'add', 'delete'],
-                    'promotions_permission' => ['browse', 'read', 'edit', 'add', 'delete'],
-                    'properties_permission' => ['browse', 'read', 'edit', 'add', 'delete'],
-                    'posts_permission' => ['browse', 'read', 'edit', 'add', 'delete'],
-                    'payments_permission' => ['browse', 'read', 'edit', 'add', 'delete'],
-                    'coupons_permission' => ['browse', 'read', 'edit', 'add', 'delete'],
-                    'settings_permission' => ['browse', 'read', 'edit', 'add', 'delete'],
-                ]
-            );
+        $adminRoleId = Role::query()->where('slug', Role::SLUG_SUPER_ADMIN)->value('id');
+
+        User::unguarded(function () use ($password, $now, $nigeriaId, $adminRoleId) {
             User::query()->updateOrCreate(
                 ['email' => 'admin@example.com'],
                 [
@@ -39,8 +28,7 @@ class PermissionsRolesAndUsersSeeder extends Seeder
                     'password' => $password,
                     'email_verified_at' => $now,
                     'two_factor_enable' => false,
-                    'role_id' => $adminRole->id,
-                    'active_role' => 'admin',
+                    'role_id' => $adminRoleId,
                     'phone' => '+2348000000001',
                     'country_id' => $nigeriaId,
                 ]
@@ -54,7 +42,6 @@ class PermissionsRolesAndUsersSeeder extends Seeder
                     'email_verified_at' => $now,
                     'two_factor_enable' => false,
                     'role_id' => null,
-                    'active_role' => 'seller',
                     'phone' => '+2348000000002',
                     'country_id' => $nigeriaId,
                 ]
@@ -68,7 +55,6 @@ class PermissionsRolesAndUsersSeeder extends Seeder
                     'email_verified_at' => $now,
                     'two_factor_enable' => false,
                     'role_id' => null,
-                    'active_role' => 'buyer',
                     'phone' => '+2348000000003',
                     'country_id' => $nigeriaId,
                 ]

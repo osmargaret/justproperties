@@ -3,16 +3,21 @@
 namespace App\Livewire\Auth;
 
 use App\Models\User;
+use App\Support\Auth\LoginRedirect;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Layout;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 
 #[Layout('layouts.auth')]
 class Login extends Component
 {
+    #[Url]
+    public ?string $redirect = null;
+
     public string $email = '';
 
     public string $password = '';
@@ -48,7 +53,12 @@ class Login extends Component
         /** @var User $user */
         $user = Auth::user();
 
-        return redirect()->intended($user->dashboard_url);
+        $destination = LoginRedirect::resolveDestination(
+            $this->redirect,
+            $user->dashboard_url
+        );
+
+        return redirect()->to($destination);
     }
 
     protected function ensureIsNotRateLimited(): void

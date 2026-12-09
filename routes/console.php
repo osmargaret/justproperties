@@ -14,3 +14,7 @@ Schedule::job(new ModerationNotifierJob)->everyThirtyMinutes();
 Schedule::command('queue:work --stop-when-empty --max-time=50')
     ->everyMinute()
     ->withoutOverlapping(5);
+
+Schedule::command('promotions:sync-featured-progress')->everyThirtyMinutes();
+
+Schedule::command('payments:verify-pending')->everyFiveMinutes();

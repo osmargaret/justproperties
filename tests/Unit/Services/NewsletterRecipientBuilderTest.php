@@ -29,6 +29,7 @@ class NewsletterRecipientBuilderTest extends TestCase
         ViewedProperty::query()->create([
             'user_id' => $viewer->id,
             'property_id' => $property->id,
+            'visitor_key' => 'user:'.$viewer->id,
         ]);
         SavedProperty::query()->create([
             'user_id' => $saver->id,
@@ -90,7 +91,6 @@ class NewsletterRecipientBuilderTest extends TestCase
         ]);
         $seller = User::factory()->create([
             'country_id' => $country->id,
-            'active_role' => 'seller',
             'email_verified_at' => now(),
         ]);
 

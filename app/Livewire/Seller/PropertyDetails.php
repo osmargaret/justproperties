@@ -367,7 +367,7 @@ class PropertyDetails extends Component
                 'property_id' => $this->property->id,
                 'promotion_plan_id' => $plan->id,
                 'start_at' => now(),
-                'status' => 'pending_payment',
+                'status' => Promotion::STATUS_PENDING,
                 'target_type' => $target['type'] ?? null,
                 'target_count' => $target['count'] ?? 0,
                 'content_brief' => $this->contentBrief !== '' ? $this->contentBrief : null,
@@ -608,8 +608,9 @@ class PropertyDetails extends Component
     public function togglePublishStatus(): void
     {
         $this->property->update([
-            'is_published' => !$this->property->is_published,
+            'is_published' => ! $this->property->is_published,
         ]);
+        $this->property->refresh();
 
         $status = $this->property->is_published ? 'published' : 'saved as draft';
         session()->flash('status', __("Property successfully {$status}."));

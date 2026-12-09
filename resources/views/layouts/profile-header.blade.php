@@ -1,12 +1,13 @@
 <div class="profile-header bg-gradient-to-r from-emerald-900 to-emerald-600 rounded-xl p-8 mb-8 text-white flex items-center gap-8 flex-wrap">
     <div class="relative">
         <img id="profile_image" src="{{ auth()->user()->profile_photo_url }}" alt="Profile"
-            class="w-24 h-24 rounded-full object-cover border-4 border-white/30" />
+            class="w-24 h-24 rounded-full object-cover border-4 border-white/30" wire:ignore />
         <div
             onclick="document.getElementById('profile_photo_input').click()"
             class="absolute bottom-0 right-0 w-8 h-8 bg-white rounded-full flex items-center justify-center text-emerald-600 cursor-pointer border-2 border-emerald-600">
             <i class="ri-camera-line text-sm"></i>
         </div>
+        @livewire('member.profile-photo-upload')
     </div>
     <div class="flex-1 min-w-[200px]">
         <h1 class="text-3xl font-bold mb-2">{{ auth()->user()->name }}</h1>
@@ -21,7 +22,4 @@
             </span>
         </div>
     </div>
-    @if (auth()->user()->is_admin)
-        @livewire('auth.switch-active-role')
-    @endif
 </div>

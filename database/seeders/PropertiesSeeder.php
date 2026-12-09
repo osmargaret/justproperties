@@ -29,7 +29,11 @@ class PropertiesSeeder extends Seeder
         // Set observer seeding flag to true so that it creates approved moderation records
         PropertyObserver::$seeding = true;
 
-        $sellers = User::query()->where('active_role', 'seller')->get();
+        $sellers = User::query()
+            ->whereNull('role_id')
+            ->orderBy('id')
+            ->limit(8)
+            ->get();
         if ($sellers->isEmpty()) {
             $sellers = User::query()->get();
         }

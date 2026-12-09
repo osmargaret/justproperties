@@ -17,7 +17,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Str;
 
-#[Fillable(['name', 'email', 'password', 'phone', 'active_role', 'country_id', 'role_id', 'suspended_at', 'govt_id_number', 'govt_id_expiry', 'address', 'verified_at', 'photo'])]
+#[Fillable(['name', 'email', 'password', 'phone', 'country_id', 'role_id', 'suspended_at', 'govt_id_number', 'govt_id_expiry', 'address', 'verified_at', 'photo'])]
 #[Hidden(['password', 'remember_token'])]
 #[ObservedBy([UserObserver::class])]
 
@@ -121,10 +121,30 @@ class User extends Authenticatable implements MustVerifyEmailContract
         return in_array($capability, (array) $capabilities, true);
     }
 
+    public function hasAnyAdminRole(array $roleSlugs): bool
+    {
+        if (! $this->role_id) {
+            return false;
+        }
+
+        $this->loadMissing('role');
+        $slug = $this->role?->slug;
+
+        if ($slug === null || $slug === '') {
+            return false;
+        }
+
+        if ($slug === Role::SLUG_SUPER_ADMIN) {
+            return true;
+        }
+
+        return in_array($slug, $roleSlugs, true);
+    }
+
     protected function isAdmin(): Attribute
     {
         return Attribute::make(get: function (): bool {
-            return $this->role_id !== null;
+            return $this->hasAnyAdminRole(Role::PREDEFINED_SLUGS);
         });
     }
 
@@ -154,12 +174,9 @@ class User extends Authenticatable implements MustVerifyEmailContract
         return Attribute::make(
             get: function () {
                 if ($this->is_admin) {
-                    $role = $this->active_role;
-                    if ($role === null || $role === '' || $role === 'admin') {
-                        return 'Admin';
-                    }
+                    $this->loadMissing('role');
 
-                    return $role === 'admin' ? 'Admin' : 'Member';
+                    return $this->role?->name ?? 'Admin';
                 }
 
                 return 'Member';
@@ -171,15 +188,6 @@ class User extends Authenticatable implements MustVerifyEmailContract
     {
         return Attribute::make(
             get: function () {
-                if ($this->active_role === 'admin') {
-                    return route('admin.dashboard', absolute: false);
-                }
-                if ($this->active_role === 'buyer') {
-                    return route('account.dashboard', absolute: false);
-                }
-                if ($this->active_role === 'seller') {
-                    return route('account.dashboard', absolute: false);
-                }
                 if ($this->is_admin) {
                     return route('admin.dashboard', absolute: false);
                 }

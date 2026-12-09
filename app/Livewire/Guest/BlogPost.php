@@ -3,10 +3,11 @@
 namespace App\Livewire\Guest;
 
 use App\Models\BlogSubscription;
+use App\Support\Validation\ValidatesSubscriptionEmail;
 use App\Models\Post;
 use App\Models\PostComment;
+use App\Services\Posts\RecordsPostView;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
@@ -23,17 +24,12 @@ class BlogPost extends Component
     public ?string $errorMessage = null;
     public int $readingTime = 1;
 
-    public function mount(Post $post): void
+    public function mount(Post $post, RecordsPostView $recordsPostView): void
     {
         $post->load(['category', 'user', 'media']);
 
         $this->post = $post;
-        if (Auth::check()) {
-            $post->viewedByUsers()->updateOrCreate(
-                ['user_id' => Auth::id()],
-                []
-            );
-        }
+        $recordsPostView->record($post);
 
         $this->relatedPosts = Post::query()
             ->with(['media', 'category'])
@@ -78,7 +74,7 @@ class BlogPost extends Component
     public function subscribe(): void
     {
         $this->validate([
-            'subscriptionEmail' => 'required|email:rfc,dns|max:150',
+            'subscriptionEmail' => ValidatesSubscriptionEmail::rules(150),
         ]);
 
         BlogSubscription::query()->updateOrCreate(

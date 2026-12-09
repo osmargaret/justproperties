@@ -87,7 +87,7 @@
                                     <span class="font-medium text-gray-900">{{ $promotion->plan?->name ?? 'Promotion plan' }}</span>
                                     <span class="text-xs px-2 py-0.5 rounded-full {{ $promotion->isInProgress() ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-100 text-gray-700' }}">
                                         @if ($promotion->isInProgress())
-                                            {{ $promotion->status === 'pending_content' ? 'Pending content' : 'Active' }}
+                                            @if ($promotion->status === \App\Models\Promotion::STATUS_PROCESSING) Processing @elseif ($promotion->status === \App\Models\Promotion::STATUS_PAUSED) Paused @if ($promotion->pause_reason) <span class="text-xs font-normal text-amber-700">({{ str_replace('_', ' ', $promotion->pause_reason) }})</span> @endif @elseif ($promotion->status === \App\Models\Promotion::STATUS_COMPLETED) Completed @elseif ($promotion->status === \App\Models\Promotion::STATUS_PENDING) Pending payment @else Active @endif
                                         @else
                                             {{ ucfirst(str_replace('_', ' ', $promotion->status)) }}
                                         @endif

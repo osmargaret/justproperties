@@ -75,7 +75,6 @@ class ProfilePreferencesTest extends TestCase
     {
         $user = User::factory()->create([
             'email_verified_at' => now(),
-            'active_role' => 'buyer',
         ]);
 
         $this->actingAs($user)

@@ -1,9 +1,8 @@
 @php
     $user = auth()->user();
-    $isAdmin = $user && $user->is_admin;
-    $adminRole = $isAdmin ? ($user->active_role ?: 'admin') : null;
+    $isStaff = $user && $user->is_admin;
 @endphp
-@if ($isAdmin && $adminRole === 'admin')
+@if ($isStaff && request()->routeIs('admin.*'))
     @include('layouts.admin-sidebar')
 @else
     @include('layouts.member-sidebar')

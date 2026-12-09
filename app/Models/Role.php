@@ -20,6 +20,25 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 ])]
 class Role extends Model
 {
+    public const SLUG_SUPER_ADMIN = 'super-admin';
+
+    public const SLUG_PROPERTY_MANAGER = 'property-manager';
+
+    public const SLUG_PROMOTION_MANAGER = 'promotion-manager';
+
+    public const SLUG_CONTENT_MANAGER = 'content-manager';
+
+    public const SLUG_SUPPORT = 'support';
+
+    /** @var list<string> */
+    public const PREDEFINED_SLUGS = [
+        self::SLUG_SUPER_ADMIN,
+        self::SLUG_PROPERTY_MANAGER,
+        self::SLUG_PROMOTION_MANAGER,
+        self::SLUG_CONTENT_MANAGER,
+        self::SLUG_SUPPORT,
+    ];
+
     /**
      * The permission groups available on a role and the actions each supports.
      *

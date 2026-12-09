@@ -45,7 +45,7 @@ class PropertyDetailsTest extends TestCase
     public function test_other_seller_cannot_view_property(): void
     {
         [, $property] = $this->seedProperty();
-        $other = User::factory()->create(['active_role' => 'seller', 'email_verified_at' => now()]);
+        $other = User::factory()->create(['email_verified_at' => now()]);
 
         Livewire::actingAs($other)
             ->test(PropertyDetails::class, ['property' => $property])
@@ -157,7 +157,7 @@ class PropertyDetailsTest extends TestCase
         $promotion = Promotion::query()->latest('id')->firstOrFail();
         $payment = Payment::query()->latest('id')->firstOrFail();
 
-        $this->assertSame('pending_payment', $promotion->status);
+        $this->assertSame(Promotion::STATUS_PENDING, $promotion->status);
         $this->assertSame('clicks', $promotion->target_type);
         $this->assertSame(1000, (int) $promotion->target_count);
         $this->assertSame(Promotion::class, $payment->paymentable_type);
@@ -212,7 +212,7 @@ class PropertyDetailsTest extends TestCase
             'property_id' => $property->id,
             'promotion_plan_id' => $plan->id,
             'start_at' => now(),
-            'status' => 'pending_payment',
+            'status' => Promotion::STATUS_PENDING,
             'target_type' => 'clicks',
             'target_count' => 1000,
             'usage' => [],
@@ -246,6 +246,7 @@ class PropertyDetailsTest extends TestCase
         ViewedProperty::query()->create([
             'user_id' => $viewer->id,
             'property_id' => $property->id,
+            'visitor_key' => 'user:'.$viewer->id,
         ]);
 
         $plan = PromotionPlan::query()->create([
@@ -270,7 +271,7 @@ class PropertyDetailsTest extends TestCase
             'property_id' => $property->id,
             'promotion_plan_id' => $plan->id,
             'start_at' => now(),
-            'status' => 'pending_payment',
+            'status' => Promotion::STATUS_PENDING,
             'target_type' => 'emails',
             'target_count' => 10,
             'promotable_type' => Newsletter::class,
@@ -324,7 +325,6 @@ class PropertyDetailsTest extends TestCase
         ]);
         $seller = User::factory()->create([
             'country_id' => $country->id,
-            'active_role' => 'seller',
             'email_verified_at' => now(),
         ]);
 

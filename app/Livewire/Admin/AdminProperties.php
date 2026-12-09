@@ -30,11 +30,6 @@ class AdminProperties extends Component
         $this->resetPage();
     }
 
-    public function delete(int $propertyId): void
-    {
-        Property::query()->findOrFail($propertyId)->delete();
-    }
-
     public function render()
     {
         $properties = Property::query()

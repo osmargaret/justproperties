@@ -37,14 +37,17 @@
                         <td class="px-4 py-3">{{ class_basename($promotion->promotable_type ?: $promotion->property_type ?? $promotion->plan?->type ?? 'property') }}</td>
                         <td class="px-4 py-3">
                             @if ($promotion->property)
-                                <a href="{{ route('admin.properties.show', ['property' => $promotion->property->id]) }}" class="text-emerald-600 hover:underline">{{ $promotion->property->name }}</a>
+                                <a href="{{ route('admin.properties.show', ['property' => $promotion->property->slug]) }}" class="text-emerald-600 hover:underline">{{ $promotion->property->name }}</a>
                             @else
                                 —
                             @endif
                         </td>
                         <td class="px-4 py-3">{{ $promotion->status }}</td>
-                        <td class="px-4 py-3">
+                        <td class="px-4 py-3 space-x-3">
                             <button wire:click="openAnalytics({{ $promotion->id }})" class="font-medium text-emerald-600 hover:underline">View</button>
+                            @if ($promotion->status !== \App\Models\Promotion::STATUS_COMPLETED && $promotion->hasPaidPayment())
+                                <button wire:click="openReassign({{ $promotion->id }})" type="button" class="font-medium text-gray-700 hover:underline">Reassign</button>
+                            @endif
                         </td>
                     </tr>
                 @empty
@@ -56,6 +59,33 @@
 
     <div class="mt-4">{{ $promotions->links() }}</div>
 
+    @if (session('status'))
+        <div class="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm text-emerald-800">{{ session('status') }}</div>
+    @endif
+
+    @if ($reassignPromotion)
+        <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4">
+            <div class="w-full max-w-lg rounded-xl bg-white p-6 shadow-xl">
+                <h3 class="text-lg font-semibold text-gray-900 mb-2">Reassign promotion</h3>
+                <p class="text-sm text-gray-600 mb-4">
+                    Move this {{ $reassignPromotion->plan?->type }} campaign from
+                    <span class="font-medium">{{ $reassignPromotion->property?->name ?? '—' }}</span>
+                    to another live listing owned by {{ $reassignPromotion->user?->name ?? 'the seller' }}.
+                </p>
+                <select wire:model="reassignTargetPropertyId" class="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm mb-4">
+                    <option value="">Select property</option>
+                    @foreach ($reassignTargets as $target)
+                        <option value="{{ $target->id }}">{{ $target->name }}</option>
+                    @endforeach
+                </select>
+                <div class="flex justify-end gap-2">
+                    <button type="button" wire:click="closeReassign" class="rounded-lg border border-gray-300 px-4 py-2 text-sm">Cancel</button>
+                    <button type="button" wire:click="submitReassign" class="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white">Reassign</button>
+                </div>
+            </div>
+        </div>
+    @endif
+
     @if ($analytics)
         <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4">
             <div class="w-full max-w-lg rounded-xl bg-white p-6 shadow-xl">
@@ -64,9 +94,15 @@
                     <button wire:click="closeAnalytics" class="text-gray-500 hover:text-gray-700">Close</button>
                 </div>
                 <div class="space-y-2 text-sm text-gray-700">
-                    <p><span class="font-medium">Views:</span> {{ $analytics['views'] }}</p>
-                    <p><span class="font-medium">Property clicks:</span> {{ $analytics['clicks'] }}</p>
-                    <p><span class="font-medium">Clicked actions:</span> {{ $analytics['clicked_actions'] }}</p>
+                    <p><span class="font-medium">Plan:</span> {{ str_replace('_', ' ', $analytics['plan_type'] ?? '—') }}</p>
+                    <p><span class="font-medium">Status:</span> {{ $analytics['promotion']->status }}</p>
+                    @if (($analytics['plan_type'] ?? '') === 'featured')
+                        <p><span class="font-medium">Views:</span> {{ $analytics['views'] }}</p>
+                        <p><span class="font-medium">Property clicks:</span> {{ $analytics['clicks'] }}</p>
+                        <p><span class="font-medium">Clicked actions:</span> {{ $analytics['clicked_actions'] }}</p>
+                    @elseif (! empty($analytics['usage']))
+                        <p><span class="font-medium">Usage:</span> {{ json_encode($analytics['usage']) }}</p>
+                    @endif
                     <p><span class="font-medium">Target:</span> {{ $analytics['target_type'] ?? '—' }} ({{ $analytics['target_count'] ?? 0 }})</p>
                 </div>
             </div>

@@ -274,10 +274,28 @@
                         </button>
                     </div>
 
-                    <div class="rounded-lg border border-gray-200 p-4 mb-4">
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Select file (.csv, .xlsx, .xls)</label>
-                        <input type="file" wire:model="bulk_upload_file" accept=".csv,.xlsx,.xls" class="block w-full text-sm text-gray-700">
-                        @error('bulk_upload_file') <p class="text-sm text-red-600 mt-2">{{ $message }}</p> @enderror
+                    <div class="rounded-lg border border-gray-200 p-4 mb-4 space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Country for imported listings *</label>
+                            <select wire:model.live="bulk_country_id" class="w-full px-4 py-3 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">
+                                <option value="">Select country</option>
+                                @foreach ($countries as $country)
+                                    <option value="{{ $country->id }}">{{ collect([$country->flag, $country->name])->filter()->join(' ') }}</option>
+                                @endforeach
+                            </select>
+                            @error('bulk_country_id') <p class="text-sm text-red-600 mt-2">{{ $message }}</p> @enderror
+                        </div>
+                        @if ($bulkCountry)
+                            <p class="text-sm text-gray-600">
+                                Amounts in your file are interpreted in
+                                <span class="font-semibold text-gray-900">{{ $bulkCountry->currency_symbol }} ({{ $bulkCountry->currency_code }})</span>.
+                            </p>
+                        @endif
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Select file (.csv, .xlsx, .xls)</label>
+                            <input type="file" wire:model="bulk_upload_file" accept=".csv,.xlsx,.xls" class="block w-full text-sm text-gray-700">
+                            @error('bulk_upload_file') <p class="text-sm text-red-600 mt-2">{{ $message }}</p> @enderror
+                        </div>
                     </div>
 
                     @if ($bulkUploadErrors)

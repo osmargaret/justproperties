@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['user_id', 'property_id'])]
+#[Fillable(['user_id', 'property_id', 'visitor_key'])]
 class ViewedProperty extends Model
 {
     public function user(): BelongsTo

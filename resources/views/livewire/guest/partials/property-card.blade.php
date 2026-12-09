@@ -1,6 +1,8 @@
 @props(['property'])
 
 @php
+    $promotions = $property->relationLoaded('promotions') ? $property->promotions : $property->promotions()->get();
+    $showBoosted = $promotions->contains(fn ($p) => $p->isActive());
     $rentFreq = $property->featureValue('rent_amount_frequency');
     $freqSuffix = match (strtolower(trim($rentFreq ?? ''))) {
         'per annum', 'per year', 'yearly', 'annually', 'year' => '/year',
@@ -19,7 +21,7 @@
             <img src="{{ $property->media->first()?->url ?? 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' }}" alt="{{ $property->name }}" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110" />
         </a>
         
-        @if($property->promotions()->where('status', 'active')->exists())
+        @if($showBoosted)
         <div class="absolute top-3 left-0 bg-gradient-to-r from-yellow-400 to-yellow-600 text-white px-3 py-1 text-xs font-bold transform -skew-x-12"><span class="block transform skew-x-12">⭐ BOOSTED</span></div>
         @endif
 

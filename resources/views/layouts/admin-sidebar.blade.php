@@ -64,6 +64,11 @@
         </a>
 
         <div class="border-t border-gray-200 my-2"></div>
+        <a href="{{ route('account.dashboard') }}" class="{{ request()->routeIs('account.*', 'seller.*', 'list-property') ? $navActive : $navIdle }}">
+            <i class="ri-user-line text-xl"></i><span class="font-medium">Switch to User Dashboard</span>
+        </a>
+
+        <div class="border-t border-gray-200 my-2"></div>
         <form method="POST" action="{{ route('logout') }}">
             @csrf
             <button type="submit" class="w-full text-left flex items-center gap-4 px-6 py-3 hover:bg-emerald-50 text-gray-500 border-l-3 border-transparent">

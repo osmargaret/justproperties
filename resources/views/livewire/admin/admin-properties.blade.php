@@ -34,7 +34,7 @@
                         <td class="px-4 py-3">{{ $property->user?->name ?? '—' }}</td>
                         <td class="px-4 py-3">{{ $property->category?->name ?? '—' }}</td>
                         <td class="px-4 py-3">
-                            <a href="{{ route('admin.properties.show', ['property' => $property->id]) }}" class="text-emerald-600 hover:underline">{{ $property->name }}</a>
+                            <a href="{{ route('admin.properties.show', ['property' => $property->slug]) }}" class="text-emerald-600 hover:underline">{{ $property->name }}</a>
                         </td>
                         <td class="px-4 py-3">{{ $property->status }}</td>
                         </tr>

@@ -4,6 +4,7 @@ namespace App\Observers;
 
 use App\Models\Moderation;
 use App\Models\Property;
+use App\Services\Promotions\ManagesPromotionListingVisibility;
 
 class PropertyObserver
 {
@@ -26,6 +27,14 @@ class PropertyObserver
             $this->createModerationRecord($property, 'updated');
         }
 
+        if ($property->wasChanged('is_published')) {
+            $visibility = app(ManagesPromotionListingVisibility::class);
+            if ($property->is_published) {
+                $visibility->resumeForPropertyIfLive($property);
+            } else {
+                $visibility->pauseForUnpublished($property);
+            }
+        }
     }
 
     protected function createModerationRecord(Property $property, string $action): void

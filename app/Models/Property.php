@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -36,6 +37,8 @@ use Illuminate\Database\Eloquent\Relations\MorphOne;
 #[ObservedBy([PropertyObserver::class])]
 class Property extends Model
 {
+    use SoftDeletes;
+
     protected function casts(): array
     {
         return [
@@ -138,6 +141,22 @@ class Property extends Model
         return $this->scopeModerationStatus($query, 'approved');
     }
 
+    public function scopeVisibleToGuests(Builder $query): Builder
+    {
+        return $query->published()->approved();
+    }
+
+    public function isVisibleToGuests(): bool
+    {
+        return $this->is_published
+            && $this->latestModeration?->status === 'approved';
+    }
+
+    public function isOwnedBy(?User $user): bool
+    {
+        return $user !== null && (int) $this->user_id === (int) $user->id;
+    }
+
     public function scopePending(Builder $query): Builder
     {
         return $this->scopeModerationStatus($query, 'pending');
@@ -215,9 +234,19 @@ class Property extends Model
         );
     }
 
-    public function getCurrencyAttribute()
+    public function getCurrencyAttribute(): string
     {
-        return $this->user->country->currency_symbol ?? '$';
+        return $this->country?->currency_symbol ?? '$';
+    }
+
+    public function scopeOrderByGuestFeaturedPromotionFirst(Builder $query): Builder
+    {
+        $featuredBoost = Promotion::query()
+            ->selectRaw('count(*)')
+            ->whereColumn('promotions.property_id', 'properties.id')
+            ->activeForGuestFeatured();
+
+        return $query->orderByDesc($featuredBoost);
     }
 
     public function featureValue(string $feature): ?string

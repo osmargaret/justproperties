@@ -53,7 +53,6 @@ class Register extends Component
             'password' => $this->password,
             'phone' => $this->phone,
             'country_id' => $this->country_id,
-            'active_role' => null,
             'two_factor_enable' => false,
         ]);
 

@@ -35,7 +35,11 @@ class UserEngagementSeeder extends Seeder
         );
 
         ViewedProperty::query()->firstOrCreate(
-            ['user_id' => $buyer->id, 'property_id' => $p2->id],
+            [
+                'user_id' => $buyer->id,
+                'property_id' => $p2->id,
+                'visitor_key' => 'user:'.$buyer->id,
+            ],
             []
         );
 

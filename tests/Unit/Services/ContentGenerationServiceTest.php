@@ -59,7 +59,6 @@ class ContentGenerationServiceTest extends TestCase
         ]);
         $seller = User::factory()->create([
             'country_id' => $country->id,
-            'active_role' => 'seller',
             'email_verified_at' => now(),
         ]);
 

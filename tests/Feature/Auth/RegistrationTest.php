@@ -56,7 +56,6 @@ class RegistrationTest extends TestCase
         $this->assertDatabaseHas('users', [
             'email' => 'new-user@example.com',
             'country_id' => $country->id,
-            'active_role' => null,
         ]);
 
         $this->assertInstanceOf(User::class, User::query()->where('email', 'new-user@example.com')->first());

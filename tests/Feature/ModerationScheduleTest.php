@@ -33,6 +33,12 @@ class ModerationScheduleTest extends TestCase
         $this->assertSame('* * * * *', $workerEvent->expression);
         $this->assertTrue($workerEvent->withoutOverlapping);
         $this->assertSame(5, $workerEvent->expiresAt);
+
+        $syncEvent = $events->first(
+            fn ($event) => str_contains((string) $event->command, 'promotions:sync-featured-progress')
+        );
+        $this->assertNotNull($syncEvent);
+        $this->assertSame('*/30 * * * *', $syncEvent->expression);
     }
 
     public function test_job_and_notification_configure_retries_and_backoff(): void
@@ -51,8 +57,7 @@ class ModerationScheduleTest extends TestCase
     {
         Notification::fake();
 
-        $role = Role::query()->create(['name' => 'Admin', 'slug' => 'admin']);
-        $admin = User::factory()->create(['role_id' => $role->id]);
+        $admin = User::factory()->adminStaff()->create();
         $member = User::factory()->create(['role_id' => null]);
 
         (new ModerationNotifierJob)->handle();

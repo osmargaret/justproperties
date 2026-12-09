@@ -4,10 +4,10 @@
 @endphp
 <aside class="bg-white rounded-xl shadow-md overflow-hidden h-fit lg:sticky lg:top-24">
     <div class="py-4">
-        <a href="{{ route('account.dashboard') }}" class="{{ request()->routeIs('account.dashboard', 'buyer.dashboard', 'seller.dashboard') ? $navActive : $navIdle }}">
+        <a href="{{ route('account.dashboard') }}" class="{{ request()->routeIs('account.dashboard') ? $navActive : $navIdle }}">
             <i class="ri-dashboard-line text-xl"></i><span class="font-medium">Dashboard</span>
         </a>
-        <a href="{{ route('account.bookmarks') }}" class="{{ request()->routeIs('account.bookmarks', 'buyer.favourites') ? $navActive : $navIdle }}">
+        <a href="{{ route('account.bookmarks') }}" class="{{ request()->routeIs('account.bookmarks') ? $navActive : $navIdle }}">
             <i class="ri-bookmark-line text-xl"></i><span class="font-medium">Bookmark</span>
         </a>
         <a href="{{ route('seller.listed-properties') }}" class="{{ request()->routeIs('seller.listed-properties') ? $navActive : $navIdle }}">
@@ -19,9 +19,16 @@
         <a href="{{ route('account.promotions') }}" class="{{ request()->routeIs('account.promotions') ? $navActive : $navIdle }}">
             <i class="ri-megaphone-line text-xl"></i><span class="font-medium">Promotions</span>
         </a>
-        <a href="{{ route('account.profile') }}" class="{{ request()->routeIs('account.profile', 'buyer.profile', 'seller.profile') ? $navActive : $navIdle }}">
+        <a href="{{ route('account.profile') }}" class="{{ request()->routeIs('account.profile') ? $navActive : $navIdle }}">
             <i class="ri-user-3-line text-xl"></i><span class="font-medium">Profile</span>
         </a>
+
+        @if (auth()->user()?->is_admin)
+            <div class="border-t border-gray-200 my-2"></div>
+            <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.*') ? $navActive : $navIdle }}">
+                <i class="ri-admin-line text-xl"></i><span class="font-medium">Switch to Admin Dashboard</span>
+            </a>
+        @endif
 
         <div class="border-t border-gray-200 my-2"></div>
         <form method="POST" action="{{ route('logout') }}">

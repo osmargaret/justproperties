@@ -5,11 +5,10 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>
-        Propatis - Buy, Rent &amp; Lease Properties Direct
-        from Owners | Real Estate Marketplace Nigeria
+        Propatis — Buy, Rent &amp; Lease Properties Direct from Owners | Global Marketplace
     </title>
     <meta name="description"
-        content="Propatis connects property buyers and renters directly with verified owners globally. Browse landed properties, uncompleted structures, completed properties, short-let apartments. No agent fees. Direct WhatsApp contact. List your property today." />
+        content="Propatis connects buyers and renters directly with verified property owners worldwide. Browse listings by category with no agent fees. Launching first in Nigeria and expanding globally. List your property today." />
     <meta name="keywords"
         content="real estate, properties for sale, buy property direct from owner, rent apartments, short let, landed property" />
     <link rel="canonical" href="https://propatis.com/" />

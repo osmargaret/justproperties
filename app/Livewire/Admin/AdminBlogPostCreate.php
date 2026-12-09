@@ -5,6 +5,7 @@ namespace App\Livewire\Admin;
 use App\Models\Category;
 use App\Models\Media;
 use App\Models\Post;
+use App\Support\Html\SanitizesPostContent;
 use App\Models\Property;
 use App\Services\Notifications\NotifiesBlogSubscribers;
 use Illuminate\Support\Facades\Auth;
@@ -69,7 +70,7 @@ class AdminBlogPostCreate extends Component
             'title' => $this->title,
             'slug' => $slug,
             'excerpt' => $this->excerpt ?: null,
-            'content' => $this->content,
+            'content' => app(SanitizesPostContent::class)->sanitize($this->content),
             'content_source' => $this->content_source,
             'status' => $this->status,
             'published_at' => $this->status === 'published' ? now() : null,

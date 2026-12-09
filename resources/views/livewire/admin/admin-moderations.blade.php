@@ -31,7 +31,7 @@
                         <td class="px-3 py-2">
                             @if($moderation->moderatable)
                                 @if($moderation->moderatable_type === 'App\Models\Property')
-                                    <a href="{{ route('admin.properties.show', $moderation->moderatable->id, absolute: false) }}" class="text-emerald-600 hover:underline" target="_blank">
+                                    <a href="{{ route('admin.properties.show', ['property' => $moderation->moderatable->slug], absolute: false) }}" class="text-emerald-600 hover:underline" target="_blank">
                                         {{ $moderation->moderatable->name ?? '—' }}
                                     </a>
                                 @elseif($moderation->moderatable_type === 'App\Models\User')

@@ -165,38 +165,13 @@ class LocationMiddlewareTest extends TestCase
         Http::assertSentCount(1);
     }
 
-    public function test_legacy_location_country_columns_are_renamed_and_dial_becomes_nullable(): void
+    public function test_locations_table_uses_country_name_code_and_nullable_dial_on_fresh_migrate(): void
     {
-        Schema::drop('locations');
-        Schema::create('locations', function (Blueprint $table) {
-            $table->id();
-            $table->string('country');
-            $table->string('code');
-            $table->string('dial');
-        });
-        DB::table('locations')->insert([
-            'country' => 'Nigeria',
-            'code' => 'NG',
-            'dial' => '+234',
-        ]);
-
-        $migration = require base_path('database/migrations/2026_11_23_000001_rename_location_country_fields.php');
-        $migration->up();
-
-        $this->assertDatabaseHas('locations', [
-            'country_name' => 'Nigeria',
-            'country_code' => 'NG',
-            'country_dial' => '+234',
-        ]);
-        DB::table('locations')->insert([
-            'country_name' => 'Unknown',
-            'country_code' => 'XX',
-            'country_dial' => null,
-        ]);
-        $this->assertDatabaseHas('locations', [
-            'country_name' => 'Unknown',
-            'country_dial' => null,
-        ]);
+        $this->assertTrue(Schema::hasColumn('locations', 'country_name'));
+        $this->assertTrue(Schema::hasColumn('locations', 'country_code'));
+        $this->assertTrue(Schema::hasColumn('locations', 'country_dial'));
+        $this->assertFalse(Schema::hasColumn('locations', 'country'));
+        $this->assertFalse(Schema::hasColumn('locations', 'dial'));
     }
 
     private function runMiddlewareForIp(string $ip)

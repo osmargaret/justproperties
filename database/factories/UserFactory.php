@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Country;
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -45,4 +46,10 @@ class UserFactory extends Factory
         ]);
     }
 
+    public function adminStaff(string $roleSlug = Role::SLUG_SUPER_ADMIN): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role_id' => Role::query()->where('slug', $roleSlug)->value('id'),
+        ]);
+    }
 }

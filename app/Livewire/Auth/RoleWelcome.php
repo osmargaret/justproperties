@@ -28,18 +28,6 @@ class RoleWelcome extends Component
         $this->redirect(route('account.dashboard'));
     }
 
-    public function chooseRole(string $role): void
-    {
-        $user = Auth::user();
-
-        if (! $user) {
-            $this->redirect(route('login'));
-            return;
-        }
-
-        $this->redirect(route('account.dashboard'), navigate: true);
-    }
-
     public function render()
     {
         return view('livewire.auth.role-welcome');
